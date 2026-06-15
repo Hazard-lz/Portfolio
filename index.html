@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Leonardo Gomes - Dev. Sistemas</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Portfólio profissional de Leonardo Gomes. Graduando em Análise e Desenvolvimento de Sistemas (ADS) na FATEC e Técnico em Desenvolvimento de Sistemas pela ETEC. Projetos Web, Mobile, Java e Python.">
+    <meta name="keywords"
+        content="Leonardo Gomes, FATEC, ETEC, ADS, Análise e Desenvolvimento de Sistemas, Desenvolvedor de Software, Java, Python, Spring Boot, React Native, Laravel, Portfólio, Bragança Paulista">
+    <meta name="author" content="Leonardo Gomes">
+
+    <!-- Open Graph / Facebook Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seusite.com.br/">
+    <meta property="og:title" content="Portfólio | Leonardo Gomes - Desenvolvedor de Software">
+    <meta property="og:description"
+        content="Conheça os projetos, tecnologias e trajetória acadêmica de Leonardo Gomes, graduando em ADS na FATEC.">
+    <meta property="og:image" content="images/Leo.jpg">
+
+    <!-- SVG Laptop Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Efeito de fundo brilhante (Mesh Glow) -->
+    <div class="glowing-bg">
+        <div class="glowing-spot spot1"></div>
+        <div class="glowing-spot spot2"></div>
+        <div class="glowing-spot spot3"></div>
+    </div>
+
+    <!-- Cabeçalho / Barra de Navegação -->
+    <header class="header">
+        <a href="#" class="logo">LEO<span>.DEV</span></a>
+
+        <!-- Botão Menu Hamburguer (Mobile) -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="nav-link active">Início</a>
+            <a href="#sobre" class="nav-link">Sobre</a>
+            <a href="#stack" class="nav-link">Tech Stack</a>
+            <a href="#projetos" class="nav-link">Projetos</a>
+            <a href="#contato" class="nav-link">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Seção Início (Hero) -->
+    <section class="home section-reveal" id="home">
+        <div class="home-content">
+            <h3>Olá, eu sou</h3>
+            <h1>Leonardo <span>Gomes</span></h1>
+            <h3>Estudante de <span class="typing-text"></span></h3>
+            <p>Cursando Análise e Desenvolvimento de Sistemas (ADS) na FATEC. Foco em construir aplicações robustas,
+                eficientes e de alto desempenho.</p>
+
+            <div class="social-media">
+                <a href="https://github.com/Hazard-lz" target="_blank" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/leonardo-gomes-8b6975292/" target="_blank" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://wa.me/5511934376059" target="_blank" aria-label="WhatsApp"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="mailto:leogb1200@gmail.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <div class="btn-group">
+                <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+                <a href="docs/curriculo.pdf" target="_blank" class="btn btn-outline"><i class="fas fa-download"></i>
+                    Currículo</a>
+            </div>
+        </div>
+
+        <div class="home-img">
+            <div class="glowing-avatar">
+                <img src="images/Leo.jpg" alt="Leonardo Gomes">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre Mim (About) -->
+    <section class="about section-reveal" id="sobre">
+        <div class="about-content">
+            <h2 class="heading">Sobre <span>Mim</span></h2>
+            <h3 class="about-subtitle">Futuro Desenvolvedor de Software</h3>
+            <p>Atualmente, sou graduando em <strong>Análise e Desenvolvimento de Sistemas (ADS) na FATEC</strong>, onde
+                aprofundo meus conhecimentos em engenharia de software, bancos de dados e padrões de arquitetura de
+                sistemas. Minha base técnica sólida foi consolidada anteriormente ao concluir o curso <strong>Técnico em
+                    Desenvolvimento de Sistemas na ETEC</strong>, onde criei meus primeiros projetos práticos e decidi
+                seguir carreira na área de tecnologia.</p>
+            <p>Essa trajetória de estudos me permitiu dominar o desenvolvimento web utilizando <strong>PHP, HTML, CSS e
+                    JavaScript</strong>, com foco na integração com bancos de dados relacionais (MySQL), aplicação do
+                padrão de arquitetura MVC e, atualmente, no aprendizado do framework <strong>Laravel</strong>. Além
+                disso, concluí estudos na linguagem <strong>Python</strong> para
+                desenvolvimento lógico e automação de scripts. Minha base em <strong>Java</strong> foi desenvolvida
+                utilizando intensamente a IDE <strong>NetBeans</strong> para obter fundamentos sólidos de lógica, além
+                de aulas básicas no framework <strong>Spring Boot</strong> aplicando o padrão MVC. No ecossistema
+                mobile, já desenvolvi mini projetos práticos utilizando o framework <strong>React Native</strong>.</p>
+            <p>Busco ativamente uma oportunidade de estágio ou vaga Júnior na área de desenvolvimento de software, onde
+                eu possa colaborar com equipes dinâmicas, resolver problemas reais e continuar evoluindo de forma
+                acelerada.</p>
+
+            <!-- Grid de Informações Rápidas -->
+            <div class="about-info-grid">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Localização</h4>
+                        <p>Bragança Paulista - SP</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h4>Graduação</h4>
+                        <p>ADS na FATEC</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-school"></i>
+                    <div>
+                        <h4>Ensino Técnico</h4>
+                        <p>Téc. DS na ETEC</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>E-mail</h4>
+                        <p><a href="mailto:leogb1200@gmail.com" class="info-link email-copy">leogb1200@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-code-branch"></i>
+                    <div>
+                        <h4>Interesses</h4>
+                        <p>Fullstack, Java, Python, SQL</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-briefcase"></i>
+                    <div>
+                        <h4>Status Atual</h4>
+                        <p>Disponível para Estágio / Jr</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="docs/curriculo.pdf" target="_blank" class="btn btn-primary"><i class="fas fa-download"></i>
+                Download Currículo</a>
+        </div>
+    </section>
+
+    <!-- Seção Stack / Tecnologias -->
+    <section class="services section-reveal" id="stack">
+        <h2 class="heading">Minha <span>Stack</span></h2>
+
+        <div class="services-container">
+            <!-- Card 1: Desenvolvimento Web -->
+            <div class="services-box">
+                <div class="card-icon"><i class="fas fa-globe"></i></div>
+                <h3>Desenvolvimento Web</h3>
+                <p>Criação de interfaces responsivas, dinâmicas e sistemas estruturados integrando o Front-end ao
+                    Back-end de forma eficiente.</p>
+                <div class="tech-badges">
+                    <span class="badge badge-html">HTML5</span>
+                    <span class="badge badge-css">CSS3</span>
+                    <span class="badge badge-js">JavaScript</span>
+                    <span class="badge badge-php">PHP</span>
+                    <span class="badge badge-laravel">Laravel</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Python -->
+            <div class="services-box">
+                <div class="card-icon"><i class="fab fa-python"></i></div>
+                <h3>Python</h3>
+                <p>Construção de lógica de programação sólida, scripts de automação, manipulação de dados e
+                    desenvolvimento ágil.</p>
+                <div class="tech-badges">
+                    <span class="badge badge-python">Python</span>
+                    <span class="badge badge-terminal">Automação</span>
+                    <span class="badge badge-logic">Lógica</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Java -->
+            <div class="services-box">
+                <div class="card-icon"><i class="fab fa-java"></i></div>
+                <h3>Java</h3>
+                <p>Fundamentos sólidos em lógica de programação e POO construídos no NetBeans, além de conhecimentos
+                    básicos no framework Spring Boot utilizando o padrão MVC.</p>
+                <div class="tech-badges">
+                    <span class="badge badge-java">Java</span>
+                    <span class="badge badge-spring">Spring Boot</span>
+                    <span class="badge badge-mvc">MVC</span>
+                    <span class="badge badge-netbeans">NetBeans</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Desenvolvimento Mobile -->
+            <div class="services-box">
+                <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Desenvolvimento Mobile</h3>
+                <p>Estudos práticos e desenvolvimento de aplicativos multiplataforma simples com foco em interfaces
+                    intuitivas e responsividade.</p>
+                <div class="tech-badges">
+                    <span class="badge badge-react-native">React Native</span>
+                    <span class="badge badge-expo">Expo</span>
+                    <span class="badge badge-js">JavaScript</span>
+                    <span class="badge badge-mobile">Mobile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Projetos -->
+    <section class="portfolio section-reveal" id="projetos">
+        <h2 class="heading">Meus <span>Projetos</span></h2>
+
+        <div class="portfolio-container">
+            <!-- Projeto 1: Testamento Cinzento -->
+            <div class="portfolio-card">
+                <div class="portfolio-img-container">
+                    <img src="images/testamento-cinzento.png" alt="Sistema Web Testamento Cinzento">
+                </div>
+                <div class="portfolio-info">
+                    <div class="project-tags">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
+                        <span>Responsive</span>
+                    </div>
+                    <h4>Primeiro Sistema Web Full Stack</h4>
+                    <p>Aplicação completa com controle de sessões, gerenciamento de banco de dados MySQL e front-end
+                        interativo estruturado.</p>
+                    <div class="project-links">
+                        <a href="https://testamento-cinzento.page.gd" target="_blank" class="btn-project highlight"
+                            aria-label="Acessar Site do Projeto"><i class="fas fa-external-link-alt"></i> Demonstrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projeto 2: TCC - Sistema de Agendamento -->
+            <div class="portfolio-card">
+                <div class="portfolio-img-container">
+                    <img src="images/tcc-dashboard.png" alt="TCC Sistema de Agendamento">
+                </div>
+                <div class="portfolio-info">
+                    <div class="project-tags">
+                        <span>PHP MVC</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
+                        <span>Gestão</span>
+                    </div>
+                    <h4>Belezou App - Gestão de Agendamentos (TCC ETEC)</h4>
+                    <p>Plataforma corporativa para gerenciar agendas de funcionários, disponibilidade de serviços,
+                        relatórios de produtividade e agendamentos.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Hazard-lz/TCC-ETEC" target="_blank" class="btn-project"
+                            aria-label="Código Fonte do TCC"><i class="fab fa-github"></i> Código</a>
+                        <a href="https://belezou.com.br" target="_blank" class="btn-project highlight"
+                            aria-label="Acessar Site Belezou"><i class="fas fa-external-link-alt"></i> Demonstrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projeto 3: Calculadora Java -->
+            <div class="portfolio-card">
+                <div class="portfolio-img-container">
+                    <img src="images/calc_java.png" alt="Calculadora Java NetBeans">
+                </div>
+                <div class="portfolio-info">
+                    <div class="project-tags">
+                        <span>Java</span>
+                        <span>NetBeans</span>
+                        <span>Swing</span>
+                        <span>Desktop</span>
+                    </div>
+                    <h4>Calculadora Desktop (Java)</h4>
+                    <p>Aplicação desktop com interface gráfica Swing desenvolvida no NetBeans para consolidar lógica e
+                        tratamento de eventos.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Hazard-lz/Calculadora_Java" target="_blank" class="btn-project"
+                            aria-label="Código da Calculadora Java"><i class="fab fa-github"></i> Código</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projeto 4: Calculadora Python -->
+            <div class="portfolio-card">
+                <div class="portfolio-img-container">
+                    <img src="images/calc_python.png" alt="Calculadora Python">
+                </div>
+                <div class="portfolio-info">
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Lógica</span>
+                        <span>Console</span>
+                    </div>
+                    <h4>Calculadora de Console (Python)</h4>
+                    <p>Calculadora interativa desenvolvida para terminal, exercitando modularização de funções e
+                        tratamento de exceções.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Hazard-lz/Calculadora_Python" target="_blank" class="btn-project"
+                            aria-label="Código da Calculadora Python"><i class="fab fa-github"></i> Código</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projeto 5: App React Native -->
+            <div class="portfolio-card">
+                <div class="portfolio-img-container">
+                    <img src="images/app_react_native.jpeg" alt="Aplicativo React Native">
+                </div>
+                <div class="portfolio-info">
+                    <div class="project-tags">
+                        <span>React Native</span>
+                        <span>Expo</span>
+                        <span>JavaScript</span>
+                        <span>Mobile</span>
+                    </div>
+                    <h4>App Boletim Escolar</h4>
+                    <p>Aplicativo desenvolvido em React Native com uso do Expo, focado em criar layouts intuitivos,
+                        navegabilidade e bom desempenho móvel.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Hazard-lz/appBoletimEscolar" target="_blank" class="btn-project"
+                            aria-label="Código do App React Native"><i class="fab fa-github"></i> Código</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section class="contact section-reveal" id="contato">
+        <h2 class="heading">Vamos <span>Conversar?</span></h2>
+        <p class="contact-desc">Você também pode enviar um e-mail diretamente para: <a href="mailto:leogb1200@gmail.com"
+                class="email-copy">leogb1200@gmail.com</a> ou me chamar no <a href="https://wa.me/5511934376059"
+                target="_blank" class="whatsapp-link"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+
+        <form id="contact-form">
+            <div class="input-group">
+                <div class="input-box">
+                    <input type="text" id="name" required placeholder=" ">
+                    <label for="name">Nome do Recrutador / Empresa</label>
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-box">
+                    <input type="email" id="email" required placeholder=" ">
+                    <label for="email">E-mail para Contato</label>
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-box">
+                    <input type="tel" id="phone" placeholder=" ">
+                    <label for="phone">Telefone (Opcional)</label>
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="input-box">
+                    <input type="text" id="subject" required placeholder=" ">
+                    <label for="subject">Assunto (Ex: Oportunidade Jr/Estágio)</label>
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+            </div>
+
+            <div class="input-box textarea-box">
+                <textarea id="message" required placeholder=" "></textarea>
+                <label for="message">Sua Mensagem</label>
+                <i class="fas fa-paper-plane"></i>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+                <span class="btn-text">Enviar Mensagem</span>
+                <span class="btn-loader"></span>
+            </button>
+        </form>
+    </section>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-socials">
+                <a href="https://github.com/Hazard-lz" target="_blank" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/leonardo-gomes-8b6975292/" target="_blank" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://wa.me/5511934376059" target="_blank" aria-label="WhatsApp"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="mailto:leogb1200@gmail.com" aria-label="E-mail" class="email-copy"><i
+                        class="fas fa-envelope"></i></a>
+            </div>
+            <div class="footer-text">
+                <p>Copyright &copy; 2026 | Leonardo Gomes | Desenvolvedor de Software</p>
+            </div>
+        </div>
+        <div class="footer-iconTop">
+            <a href="#home" aria-label="Voltar ao início"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Toast de Notificação de Sucesso (Contato) -->
+    <div class="toast-container">
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle toast-icon"></i>
+            <div class="toast-message">
+                <h4>Mensagem Enviada!</h4>
+                <p>Obrigado pelo contato. Retornarei o mais breve possível.</p>
+            </div>
+            <button class="toast-close" id="toast-close" aria-label="Fechar">&times;</button>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5511934376059" target="_blank" class="whatsapp-float" aria-label="Fale comigo no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Script Principal -->
+    <script src="script.js"></script>
+</body>
+
+</html>
