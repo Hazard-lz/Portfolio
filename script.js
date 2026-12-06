@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     const EMAILJS_PUBLIC_KEY = 'zTahZC9jxWvLfIaaj';
     const EMAILJS_SERVICE_ID = 'service_ilji7rx';
-    const EMAILJS_TEMPLATE_ID = 'template_dl17ocy';
+    const EMAILJS_TEMPLATE_ID = 'template_2nmzc6x';
 
     if (typeof emailjs !== 'undefined') {
         emailjs.init({
