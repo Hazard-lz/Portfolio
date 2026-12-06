@@ -1,15 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // ==========================================================================
     // EFEITO DE DIGITAÇÃO DINÂMICA (TYPING EFFECT)
     // ==========================================================================
     const textElement = document.querySelector('.typing-text');
     const words = [
-        'Análise e Desenv. Sistemas', 
-        'ADS na FATEC', 
-        'Java & Programação OO', 
-        'PHP & Bancos de Dados', 
-        'Desenvolvimento Full Stack'
+        'Desenvolvimento Full Stack',
+        'Python & Automação',
+        'PHP, MVC & Bancos de Dados',
+        'Iniciação Tecnológica FAPESP',
+        'Análise e Desenv. Sistemas'
     ];
 
     let wordIndex = 0;
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function typeEffect() {
         if (!textElement) return;
-        
+
         const currentWord = words[wordIndex];
         const currentText = currentWord.substring(0, charIndex);
         textElement.textContent = currentText;
@@ -34,31 +34,43 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!isDeleting) {
                 wordIndex = (wordIndex + 1) % words.length;
             }
-            setTimeout(typeEffect, isDeleting ? 2500 : 800); // Pausa maior ao terminar de digitar a palavra
+            setTimeout(typeEffect, isDeleting ? 2500 : 800);
         }
     }
 
     typeEffect();
 
     // ==========================================================================
-    // MENU RESPONSIVO MOBILE
+    // MENU RESPONSIVO MOBILE (COM ACESSIBILIDADE)
     // ==========================================================================
     const menuToggle = document.getElementById('menu-toggle');
     const navbar = document.getElementById('navbar');
     const navLinks = document.querySelectorAll('.nav-link');
 
+    function setMenuState(isOpen) {
+        if (!menuToggle || !navbar) return;
+        menuToggle.classList.toggle('active', isOpen);
+        navbar.classList.toggle('active', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
     if (menuToggle && navbar) {
         menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navbar.classList.toggle('active');
+            const isOpen = !navbar.classList.contains('active');
+            setMenuState(isOpen);
         });
 
-        // Fechar menu mobile ao clicar em qualquer link
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navbar.classList.remove('active');
+                setMenuState(false);
             });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navbar.classList.contains('active')) {
+                setMenuState(false);
+                menuToggle.focus();
+            }
         });
     }
 
@@ -66,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // CABEÇALHO FIXO COM COMPACTAÇÃO (STICKY HEADER)
     // ==========================================================================
     const header = document.querySelector('.header');
-    
+
     window.addEventListener('scroll', () => {
         if (header) {
             if (window.scrollY > 50) {
@@ -85,15 +97,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealObserverOptions = {
         root: null,
         rootMargin: '0px',
-        threshold: 0.1 // Ativa quando 10% da seção estiver na tela
+        threshold: 0.1
     };
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                // Mantém o observer ativo para o efeito re-animar ou unobserve para rodar uma única vez
-                // revealObserver.unobserve(entry.target); 
             }
         });
     }, revealObserverOptions);
@@ -102,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.observe(element);
     });
 
-    // Revela a seção home imediatamente ao carregar
     const homeSection = document.getElementById('home');
     if (homeSection) {
         homeSection.classList.add('active');
@@ -112,10 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // DESTAQUE AUTOMÁTICO DE LINKS DA NAVBAR (ACTIVE NAV LINK)
     // ==========================================================================
     const sections = document.querySelectorAll('section');
-    
+
     const navObserverOptions = {
         root: null,
-        rootMargin: '-30% 0px -40% 0px', // Foco no centro do viewport
+        rootMargin: '-30% 0px -40% 0px',
         threshold: 0
     };
 
@@ -140,94 +149,174 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================================================
-    // FORMULÁRIO DE CONTATO (SIMULAÇÃO E POPUP TOAST)
+    // FILTROS DA SEÇÃO DE PROJETOS
     // ==========================================================================
-    const contactForm = document.getElementById('contact-form');
-    const submitBtn = document.getElementById('submit-btn');
-    const toast = document.getElementById('toast');
-    const toastClose = document.getElementById('toast-close');
-    let toastTimeout;
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.portfolio-card');
 
-    if (contactForm && submitBtn && toast) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+    if (filterButtons.length > 0 && projectCards.length > 0) {
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selectedFilter = btn.dataset.filter;
 
-            // Ativa o estado loading no botão
-            submitBtn.classList.add('loading');
-            submitBtn.disabled = true;
+                filterButtons.forEach(otherBtn => {
+                    const isActive = otherBtn === btn;
+                    otherBtn.classList.toggle('active', isActive);
+                    otherBtn.setAttribute('aria-pressed', String(isActive));
+                });
 
-            // Simula envio para um servidor (tempo de 1.5s)
-            setTimeout(() => {
-                // Desativa o loading
-                submitBtn.classList.remove('loading');
-                submitBtn.disabled = false;
-
-                // Mostra a notificação (Toast)
-                toast.classList.add('show');
-
-                // Limpa os campos do formulário
-                contactForm.reset();
-
-                // Limpa timer anterior se houver
-                clearTimeout(toastTimeout);
-
-                // Oculta o Toast após 5 segundos
-                toastTimeout = setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 5000);
-
-            }, 1500);
-        });
-
-        // Fechar Toast manualmente
-        if (toastClose) {
-            toastClose.addEventListener('click', () => {
-                toast.classList.remove('show');
-                clearTimeout(toastTimeout);
-            });
-        }
-
-        // ==========================================================================
-        // COPIAR E-MAIL AO CLICAR E MOSTRAR NOTIFICAÇÃO (TOAST)
-        // ==========================================================================
-        const emailCopyLinks = document.querySelectorAll('.email-copy');
-        const toastIcon = toast.querySelector('.toast-icon');
-        const toastTitle = toast.querySelector('.toast-message h4');
-        const toastDesc = toast.querySelector('.toast-message p');
-
-        emailCopyLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault(); // Impede o cliente de email de abrir automaticamente
-
-                const emailAddress = 'leogb1200@gmail.com';
-                navigator.clipboard.writeText(emailAddress).then(() => {
-                    // Configura o Toast para o estado de "Copiado"
-                    toastIcon.className = 'fas fa-copy toast-icon';
-                    toastIcon.style.color = '#6366f1'; // Cor azul/índigo de destaque
-                    toastTitle.textContent = 'E-mail Copiado!';
-                    toastDesc.textContent = `O endereço ${emailAddress} foi copiado para a área de transferência.`;
-
-                    // Mostra o Toast
-                    toast.classList.add('show');
-
-                    // Reseta timers ativos
-                    clearTimeout(toastTimeout);
-
-                    // Oculta após 4 segundos e reseta o Toast para a configuração padrão (contato)
-                    toastTimeout = setTimeout(() => {
-                        toast.classList.remove('show');
-
-                        setTimeout(() => {
-                            toastIcon.className = 'fas fa-check-circle toast-icon';
-                            toastIcon.style.color = '';
-                            toastTitle.textContent = 'Mensagem Enviada!';
-                            toastDesc.textContent = 'Obrigado pelo contato. Retornarei o mais breve possível.';
-                        }, 400); // Aguarda fechar a transição CSS
-                    }, 4000);
-                }).catch(err => {
-                    console.error('Erro ao copiar e-mail:', err);
+                projectCards.forEach(card => {
+                    const matches = selectedFilter === 'all' || card.dataset.category === selectedFilter;
+                    card.classList.toggle('is-hidden', !matches);
                 });
             });
         });
     }
+
+    // ==========================================================================
+    // HELPER CENTRALIZADO DE TOAST
+    // ==========================================================================
+    const toast = document.getElementById('toast');
+    const toastClose = document.getElementById('toast-close');
+    const toastIcon = toast ? toast.querySelector('.toast-icon') : null;
+    const toastTitle = toast ? toast.querySelector('.toast-message h4') : null;
+    const toastDesc = toast ? toast.querySelector('.toast-message p') : null;
+    let toastTimeout;
+
+    function showToast({ type = 'success', icon = 'fas fa-check-circle', title, message, duration = 5000 }) {
+        if (!toast || !toastIcon || !toastTitle || !toastDesc) return;
+
+        clearTimeout(toastTimeout);
+        toast.classList.remove('toast-success', 'toast-info', 'toast-error');
+        toast.classList.add(`toast-${type}`);
+
+        toastIcon.className = `${icon} toast-icon`;
+        toastTitle.textContent = title;
+        toastDesc.textContent = message;
+
+        toast.classList.add('show');
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, duration);
+    }
+
+    if (toast && toastClose) {
+        toastClose.addEventListener('click', () => {
+            toast.classList.remove('show');
+            clearTimeout(toastTimeout);
+        });
+    }
+
+    // ==========================================================================
+    // FORMULÁRIO DE CONTATO FUNCIONAL (FORMSUBMIT AJAX)
+    // ==========================================================================
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (contactForm && submitBtn) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const honeyInput = contactForm.querySelector('input[name="_honey"]');
+            if (honeyInput && honeyInput.value.trim() !== '') {
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/leogb1200@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        phone: phone || 'Não informado',
+                        subject,
+                        message,
+                        _subject: `Portfólio - ${subject}`,
+                        _template: 'table'
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || data.success === 'false' || data.success === false) {
+                    throw new Error('Falha no envio da mensagem');
+                }
+
+                showToast({
+                    type: 'success',
+                    icon: 'fas fa-check-circle',
+                    title: 'Mensagem Enviada!',
+                    message: 'Obrigado pelo contato. Retornarei o mais breve possível.'
+                });
+                contactForm.reset();
+            } catch (err) {
+                console.error('Erro ao enviar formulário:', err);
+                showToast({
+                    type: 'error',
+                    icon: 'fas fa-exclamation-circle',
+                    title: 'Erro ao Enviar',
+                    message: 'Não foi possível enviar agora. Tente pelo e-mail leogb1200@gmail.com ou WhatsApp.',
+                    duration: 6000
+                });
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        });
+    }
+
+    // ==========================================================================
+    // COPIAR E-MAIL AO CLICAR E MOSTRAR NOTIFICAÇÃO (TOAST)
+    // ==========================================================================
+    const emailCopyLinks = document.querySelectorAll('.email-copy');
+    const emailAddress = 'leogb1200@gmail.com';
+
+    emailCopyLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                showToast({
+                    type: 'info',
+                    icon: 'fas fa-envelope',
+                    title: 'E-mail de Contato',
+                    message: `Envie sua mensagem para ${emailAddress}.`,
+                    duration: 5000
+                });
+                return;
+            }
+
+            navigator.clipboard.writeText(emailAddress).then(() => {
+                showToast({
+                    type: 'info',
+                    icon: 'fas fa-copy',
+                    title: 'E-mail Copiado!',
+                    message: `O endereço ${emailAddress} foi copiado para a área de transferência.`,
+                    duration: 4000
+                });
+            }).catch(err => {
+                console.error('Erro ao copiar e-mail:', err);
+                showToast({
+                    type: 'info',
+                    icon: 'fas fa-envelope',
+                    title: 'E-mail de Contato',
+                    message: `Copie manualmente: ${emailAddress}.`,
+                    duration: 5000
+                });
+            });
+        });
+    });
 });
