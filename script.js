@@ -209,8 +209,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // FORMULÁRIO DE CONTATO FUNCIONAL (FORMSUBMIT AJAX)
+    // FORMULÁRIO DE CONTATO FUNCIONAL (EMAILJS)
     // ==========================================================================
+    const EMAILJS_PUBLIC_KEY = 'zTahZC9jxWvLfIaaj';
+    const EMAILJS_SERVICE_ID = 'service_ilji7rx';
+    const EMAILJS_TEMPLATE_ID = 'template_dl17ocy';
+
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init({
+            publicKey: EMAILJS_PUBLIC_KEY,
+            blockHeadless: true,
+            limitRate: {
+                id: 'portfolio-contact',
+                throttle: 10000
+            }
+        });
+    }
+
+    function formatBrasiliaDateTime(date = new Date()) {
+        const parts = new Intl.DateTimeFormat('pt-BR', {
+            timeZone: 'America/Sao_Paulo',
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).formatToParts(date);
+
+        const getPart = (type) => {
+            const found = parts.find(p => p.type === type);
+            return found ? found.value : '';
+        };
+
+        return `${getPart('day')}/${getPart('month')}/${getPart('year')} às ${getPart('hour')}:${getPart('minute')}`;
+    }
+
     const contactForm = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
 
@@ -233,27 +267,18 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.disabled = true;
 
             try {
-                const response = await fetch('https://formsubmit.co/ajax/leogb1200@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        phone: phone || 'Não informado',
-                        subject,
-                        message,
-                        _subject: `Portfólio - ${subject}`,
-                        _template: 'table'
-                    })
-                });
-
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok || data.success === 'false' || data.success === false) {
-                    throw new Error('Falha no envio da mensagem');
+                if (typeof emailjs === 'undefined') {
+                    throw new Error('SDK do EmailJS não carregado.');
                 }
+
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    name,
+                    email,
+                    phone: phone || 'Não informado',
+                    subject,
+                    message,
+                    sent_at: formatBrasiliaDateTime()
+                });
 
                 showToast({
                     type: 'success',
@@ -264,11 +289,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 contactForm.reset();
             } catch (err) {
                 console.error('Erro ao enviar formulário:', err);
+                const isRateLimited = err && err.status === 429;
                 showToast({
                     type: 'error',
                     icon: 'fas fa-exclamation-circle',
                     title: 'Erro ao Enviar',
-                    message: 'Não foi possível enviar agora. Tente pelo e-mail leogb1200@gmail.com ou WhatsApp.',
+                    message: isRateLimited
+                        ? 'Aguarde alguns segundos antes de enviar outra mensagem.'
+                        : 'Não foi possível enviar agora. Tente pelo e-mail leogb1200@gmail.com ou WhatsApp.',
                     duration: 6000
                 });
             } finally {

@@ -1237,10 +1237,25 @@ section {
     box-shadow: 0 0 10px rgba(99, 102, 241, 0.15);
 }
 
+.input-box input:-webkit-autofill,
+.input-box input:-webkit-autofill:hover,
+.input-box input:-webkit-autofill:focus,
+.input-box textarea:-webkit-autofill,
+.input-box textarea:-webkit-autofill:hover,
+.input-box textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-color);
+    -webkit-box-shadow: 0 0 0 1000px #0f1626 inset;
+    box-shadow: 0 0 0 1000px #0f1626 inset;
+    caret-color: var(--text-color);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
 .input-box input:focus + label,
 .input-box input:not(:placeholder-shown) + label,
+.input-box input:-webkit-autofill + label,
 .input-box.textarea-box textarea:focus + label,
-.input-box.textarea-box textarea:not(:placeholder-shown) + label {
+.input-box.textarea-box textarea:not(:placeholder-shown) + label,
+.input-box.textarea-box textarea:-webkit-autofill + label {
     top: 0;
     transform: translateY(-50%);
     left: 1.5rem;
